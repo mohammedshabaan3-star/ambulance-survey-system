@@ -1,0 +1,94 @@
+{% extends 'user/base_user.html' %}
+{% block content %}
+<div class="welcome-card">
+    <h3><i class="fas fa-eye text-success"></i> عرض تفاصيل الاستبيان</h3>
+    <p class="text-muted mb-0">استبيان رقم {{ response.id }} - بلاغ {{ response.call_id }}</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> معلومات الاستبيان</h5>
+            </div>
+            <div class="card-body">
+                <p><i class="fas fa-hashtag text-success"></i> <strong>رقم البلاغ:</strong> {{ response.call_id }}</p>
+                <p><i class="fas fa-calendar text-success"></i> <strong>تاريخ الإدخال:</strong> {{ response.created_at.strftime('%Y-%m-%d') }}</p>
+                <p><i class="fas fa-clock text-success"></i> <strong>وقت الإدخال:</strong> {{ response.created_at.strftime('%H:%M') }}</p>
+                <p><i class="fas fa-user text-success"></i> <strong>المستخدم:</strong> {{ response.user.username }}</p>
+            </div>
+        </div>
+    </div>
+    
+    {% if call %}
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-ambulance"></i> بيانات البلاغ</h5>
+            </div>
+            <div class="card-body">
+                <p><i class="fas fa-calendar text-success"></i> <strong>تاريخ البلاغ:</strong> {{ call.call_date or 'غير محدد' }}</p>
+                <p><i class="fas fa-phone text-success"></i> <strong>هاتف المتصل:</strong> {{ call.caller_phone or 'غير محدد' }}</p>
+                <p><i class="fas fa-map-marker-alt text-success"></i> <strong>العنوان:</strong> {{ call.full_address or 'غير محدد' }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> إجابات الاستبيان</h5>
+    </div>
+    <div class="card-body">
+        {% for a in answers %}
+        <div class="mb-4 p-3 border rounded">
+            <h6 class="text-primary">
+                <span class="badge bg-success me-2">{{ loop.index }}</span>
+                {{ questions[a.question_id].text }}
+            </h6>
+            <div class="mt-2">
+                {% if questions[a.question_id].question_type == 'rating' %}
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">التقييم:</span>
+                        {% for i in range(1, 6) %}
+                            {% if i <= a.answer_value|int %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% else %}
+                                <i class="far fa-star text-muted"></i>
+                            {% endif %}
+                        {% endfor %}
+                        <span class="ms-2 badge bg-primary">{{ a.answer_value }}/5</span>
+                    </div>
+                {% elif questions[a.question_id].question_type == 'boolean' %}
+                    <span class="badge {% if a.answer_value == 'نعم' %}bg-success{% elif a.answer_value == 'لا' %}bg-danger{% else %}bg-warning{% endif %} fs-6">
+                        {% if a.answer_value == 'نعم' %}
+                            <i class="fas fa-check"></i>
+                        {% elif a.answer_value == 'لا' %}
+                            <i class="fas fa-times"></i>
+                        {% else %}
+                            <i class="fas fa-question"></i>
+                        {% endif %}
+                        {{ a.answer_value }}
+                    </span>
+                {% else %}
+                    <div class="alert alert-light">
+                        <i class="fas fa-comment text-info"></i>
+                        {{ a.answer_value }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('my_responses') }}" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-right"></i> العودة إلى قائمة الاستبيانات
+    </a>
+    <a href="{{ url_for('enter_call_data') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> إدخال استبيان جديد
+    </a>
+</div>
+{% endblock %}

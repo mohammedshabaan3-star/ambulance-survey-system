@@ -1,0 +1,14 @@
+<!-- templates/survey/enter_call_id.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>إدخال رقم بلاغ الإسعاف</h2>
+<p>من فضلك أدخل رقم البلاغ كما ورد في "البيانات الأساسية.xlsx"</p>
+
+<form method="post">
+  <div class="mb-3">
+    <label for="call_id" class="form-label">رقم البلاغ</label>
+    <input type="text" class="form-control" id="call_id" name="call_id" placeholder="مثال: 123456" required>
+  </div>
+  <button type="submit" class="btn btn-primary">متابعة</button>
+</form>
+{% endblock %}

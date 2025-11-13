@@ -1,0 +1,29 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h2>جميع الاستجابات</h2>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>رقم البلاغ</th>
+        <th>المستخدم</th>
+        <th>التاريخ</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for response in responses %}
+      <tr>
+        <td>{{ response.call_id }}</td>
+        <td>{{ response.user.username }}</td>
+        <td>{{ response.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>
+          <a href="{{ url_for('view_response', id=response.id) }}" class="btn btn-sm btn-info">عرض</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

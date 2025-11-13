@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>إدارة البلاغات</h2>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>رقم البلاغ</th>
+        <th>التاريخ</th>
+        <th>المحافظة</th>
+        <th>نوع البلاغ</th>
+        <th>الحالة</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for call in calls %}
+      <tr>
+        <td>{{ call.call_id }}</td>
+        <td>{{ call.call_date }}</td>
+        <td>{{ call.governorate.name if call.governorate else '' }}</td>
+        <td>{{ call.call_type.name if call.call_type else '' }}</td>
+        <td>{{ call.call_status.name if call.call_status else '' }}</td>
+        <td>
+          <a href="{{ url_for('edit_call', id=call.id) }}" class="btn btn-sm btn-primary">تعديل</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

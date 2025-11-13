@@ -1,0 +1,20 @@
+# قاعدة البيانات
+survey.db
+
+# بيئة الـ virtual
+venv/
+env/
+.env
+
+# ملفات Python مؤقتة
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+
+# ملفات Excel المؤقتة
+~$*.xlsx

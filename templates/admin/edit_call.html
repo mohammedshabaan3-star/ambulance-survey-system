@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>تعديل البلاغ: {{ call.call_id }}</h2>
+
+<form method="post" class="card shadow-sm">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">رقم البلاغ</label>
+        <input class="form-control" value="{{ call.call_id }}" disabled>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">تاريخ البلاغ</label>
+        <input class="form-control" type="date" name="call_date" value="{{ call.call_date }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">هاتف المتصل</label>
+        <input class="form-control" name="caller_phone" value="{{ call.caller_phone or '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">المحافظة</label>
+        <select class="form-select" name="governorate_id" required>
+          <option value="">اختر</option>
+          {% for g in governorates %}
+          <option value="{{ g.id }}" {% if g.id == call.governorate_id %}selected{% endif %}>{{ g.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">نوع البلاغ</label>
+        <select class="form-select" name="call_type_id" required>
+          <option value="">اختر</option>
+          {% for c in call_types %}
+          <option value="{{ c.id }}" {% if c.id == call.call_type_id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">مجموعة الإرسال</label>
+        <select class="form-select" name="dispatch_group_id" required>
+          <option value="">اختر</option>
+          {% for d in dispatch_groups %}
+          <option value="{{ d.id }}" {% if d.id == call.dispatch_group_id %}selected{% endif %}>{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">كود السيارة</label>
+        <select class="form-select" name="vehicle_code_id" required>
+          <option value="">اختر</option>
+          {% for v in vehicle_codes %}
+          <option value="{{ v.id }}" {% if v.id == call.vehicle_code_id %}selected{% endif %}>{{ v.code }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">حالة المكالمة</label>
+        <select class="form-select" name="call_status_id" required>
+          <option value="">اختر</option>
+          {% for s in call_statuses %}
+          <option value="{{ s.id }}" {% if s.id == call.call_status_id %}selected{% endif %}>{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">المسعف</label>
+        <select class="form-select" name="paramedic_id" required>
+          <option value="">اختر</option>
+          {% for p in paramedics %}
+          <option value="{{ p.id }}" {% if p.id == call.paramedic_id %}selected{% endif %}>{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">السائق</label>
+        <select class="form-select" name="driver_id" required>
+          <option value="">اختر</option>
+          {% for d in drivers %}
+          <option value="{{ d.id }}" {% if d.id == call.driver_id %}selected{% endif %}>{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">طريقة التنسيق</label>
+        <select class="form-select" name="coordination_method_id" required>
+          <option value="">اختر</option>
+          {% for m in coordination_methods %}
+          <option value="{{ m.id }}" {% if m.id == call.coordination_method_id %}selected{% endif %}>{{ m.method }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label">العنوان الكامل</label>
+        <textarea class="form-control" name="full_address" rows="2">{{ call.full_address or '' }}</textarea>
+      </div>
+    </div>
+    <div class="mt-3">
+      <button class="btn btn-primary">حفظ التعديلات</button>
+      <a href="{{ url_for('admin_calls') }}" class="btn btn-secondary">إلغاء</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

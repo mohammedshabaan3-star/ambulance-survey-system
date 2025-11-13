@@ -1,0 +1,101 @@
+{% extends 'user/base_user.html' %}
+{% block content %}
+<div class="welcome-card">
+    <h3><i class="fas fa-clipboard-list text-success"></i> إدخال استبيان جديد</h3>
+    <p class="text-muted mb-0">يرجى إدخال بيانات البلاغ بدقة للمتابعة إلى الاستبيان</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-ambulance"></i> بيانات البلاغ</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-hashtag text-success"></i> رقم البلاغ</label>
+                    <input class="form-control" name="call_id" placeholder="أدخل رقم البلاغ" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-calendar text-success"></i> تاريخ البلاغ</label>
+                    <input class="form-control" type="date" name="call_date">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-phone text-success"></i> هاتف المتصل</label>
+                    <input class="form-control" name="caller_phone" placeholder="رقم الهاتف">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-map-marker-alt text-success"></i> المحافظة</label>
+                    <select class="form-select" name="governorate_id" required>
+                        <option value="">اختر المحافظة</option>
+                        {% for g in governorates %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-exclamation-triangle text-success"></i> نوع البلاغ</label>
+                    <select class="form-select" name="call_type_id" required>
+                        <option value="">اختر نوع البلاغ</option>
+                        {% for c in call_types %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-users text-success"></i> مجموعة الإرسال</label>
+                    <select class="form-select" name="dispatch_group_id" required>
+                        <option value="">اختر المجموعة</option>
+                        {% for d in dispatch_groups %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-ambulance text-success"></i> كود السيارة</label>
+                    <select class="form-select" name="vehicle_code_id" required>
+                        <option value="">اختر كود السيارة</option>
+                        {% for v in vehicle_codes %}<option value="{{ v.id }}">{{ v.code }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-check-circle text-success"></i> حالة المكالمة</label>
+                    <select class="form-select" name="call_status_id" required>
+                        <option value="">اختر الحالة</option>
+                        {% for s in call_statuses %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-user-md text-success"></i> المسعف</label>
+                    <select class="form-select" name="paramedic_id" required>
+                        <option value="">اختر المسعف</option>
+                        {% for p in paramedics %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-id-card text-success"></i> السائق</label>
+                    <select class="form-select" name="driver_id" required>
+                        <option value="">اختر السائق</option>
+                        {% for d in drivers %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-handshake text-success"></i> طريقة التنسيق</label>
+                    <select class="form-select" name="coordination_method_id" required>
+                        <option value="">اختر الطريقة</option>
+                        {% for m in coordination_methods %}<option value="{{ m.id }}">{{ m.method }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label"><i class="fas fa-map text-success"></i> العنوان الكامل</label>
+                    <textarea class="form-control" name="full_address" rows="3" placeholder="أدخل العنوان بالتفصيل"></textarea>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-left"></i> متابعة إلى الاستبيان
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <i class="fas fa-info-circle"></i>
+    <strong>ملاحظة مهمة:</strong> يجب أن تكون حالة المكالمة "تم الرد" للمتابعة إلى الاستبيان.
+</div>
+{% endblock %}

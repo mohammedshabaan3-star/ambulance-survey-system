@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-2">
+        <label class="form-label">الحالة</label>
+        <select class="form-select" name="status_id">
+          <option value="">الكل</option>
+          {% for s in selects.statuses %}<option value="{{ s.id }}" {% if filters.status_id==s.id %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">المحافظة</label>
+        <select class="form-select" name="governorate_id">
+          <option value="">الكل</option>
+          {% for p in selects.governorates %}<option value="{{ p.id }}" {% if filters.governorate_id==p.id %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">المستخدم</label>
+        <select class="form-select" name="user_id">
+          <option value="">الكل</option>
+          {% for u in selects.users %}<option value="{{ u.id }}" {% if filters.user_id==u.id %}selected{% endif %}>{{ u.username }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">نوع البلاغ</label>
+        <select class="form-select" name="call_type_id">
+          <option value="">الكل</option>
+          {% for c in selects.call_types %}<option value="{{ c.id }}" {% if filters.call_type_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">مجموعة الإرسال</label>
+        <select class="form-select" name="dispatch_group_id">
+          <option value="">الكل</option>
+          {% for d in selects.dispatch_groups %}<option value="{{ d.id }}" {% if filters.dispatch_group_id==d.id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">من تاريخ</label>
+        <input class="form-control" type="date" name="date_from" value="{{ filters.date_from or '' }}">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">إلى تاريخ</label>
+        <input class="form-control" type="date" name="date_to" value="{{ filters.date_to or '' }}">
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary" name="apply" value="1">تطبيق الفلاتر</button>
+        <button class="btn btn-outline-success" name="export" value="1">تصدير</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">توزيع حسب حالة المكالمة</h6>
+        <ul class="list-group">
+          {% for k,v in status_counts.items() %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ k }}</span><span class="badge bg-primary rounded-pill">{{ v }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">متوسط التقييم</h6>
+        <p class="display-6">{{ avg_rating if avg_rating is not none else '-' }}</p>
+        <div class="text-muted">مبني على أسئلة التقييم (1-5)</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">توزيع نعم/لا</h6>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between"><span>نعم</span><span>{{ yn_counts['نعم'] }}</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span>لا</span><span>{{ yn_counts['لا'] }}</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span>لا يعلم</span><span>{{ yn_counts['لا يعلم'] }}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-3">
+  <div class="card-body">
+    <h6 class="card-title">الملاحظات (نصوص حرة)</h6>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>#</th><th>السؤال</th><th>النص</th></tr></thead>
+        <tbody>
+          {% for a in free_texts %}
+          <tr><td>{{ a.id }}</td><td>{{ a.question.text }}</td><td>{{ a.answer_value }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

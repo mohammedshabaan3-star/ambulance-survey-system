@@ -1,0 +1,142 @@
+{% extends "user/base_user.html" %}
+{% block content %}
+<div class="welcome-card">
+    <h3><i class="fas fa-clipboard-check text-success"></i> استبيان خدمة الإسعاف</h3>
+    <p class="text-muted mb-0">يرجى الإجابة على جميع الأسئلة بصدق لتحسين جودة الخدمة</p>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-info-circle"></i> بيانات البلاغ</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><i class="fas fa-hashtag text-success"></i> <strong>رقم البلاغ:</strong> {{ session.call_data.call_id }}</p>
+                <p><i class="fas fa-calendar text-success"></i> <strong>التاريخ:</strong> {{ session.call_data.call_date or 'غير محدد' }}</p>
+                <p><i class="fas fa-user text-success"></i> <strong>اسم الموظف:</strong> {{ session.call_data.employee_name }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><i class="fas fa-map-marker-alt text-success"></i> <strong>المحافظة:</strong> {{ governorates_dict[session.call_data.governorate_id|int].name if session.call_data.governorate_id|int in governorates_dict else 'غير معروفة' }}</p>
+                <p><i class="fas fa-map text-success"></i> <strong>العنوان:</strong> {{ session.call_data.full_address or 'غير محدد' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="post">
+    {% for q in questions %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h6 class="card-title">
+                <span class="badge bg-success me-2">{{ loop.index }}</span>
+                {{ q.text }}
+            </h6>
+            
+            {% if q.question_type == 'rating' %}
+                <div class="mt-3">
+                    <div class="row text-center">
+                        {% for i in range(1, 6) %}
+                        <div class="col">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q_{{ q.id }}" id="q{{ q.id }}_{{ i }}" value="{{ i }}" required>
+                                <label class="form-check-label d-block" for="q{{ q.id }}_{{ i }}">
+                                    <div class="rating-option p-3 border rounded">
+                                        <div class="rating-number">{{ i }}</div>
+                                        {% if i == 1 %}
+                                            <small class="text-danger">غير راضٍ</small>
+                                        {% elif i == 2 %}
+                                            <small class="text-warning">ضعيف</small>
+                                        {% elif i == 3 %}
+                                            <small class="text-info">متوسط</small>
+                                        {% elif i == 4 %}
+                                            <small class="text-primary">جيد</small>
+                                        {% else %}
+                                            <small class="text-success">ممتاز</small>
+                                        {% endif %}
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% elif q.question_type == 'boolean' %}
+                <div class="mt-3">
+                    <div class="row">
+                        {% for opt in ['نعم', 'لا', 'لا يعلم'] %}
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q_{{ q.id }}" id="q{{ q.id }}_{{ opt }}" value="{{ opt }}" required>
+                                <label class="form-check-label d-block" for="q{{ q.id }}_{{ opt }}">
+                                    <div class="boolean-option p-3 border rounded text-center">
+                                        {% if opt == 'نعم' %}
+                                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                                        {% elif opt == 'لا' %}
+                                            <i class="fas fa-times-circle text-danger fa-2x"></i>
+                                        {% else %}
+                                            <i class="fas fa-question-circle text-warning fa-2x"></i>
+                                        {% endif %}
+                                        <div class="mt-2">{{ opt }}</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% elif q.question_type == 'text' %}
+                <div class="mt-3">
+                    <textarea class="form-control" name="q_{{ q.id }}" rows="4" placeholder="اكتب ملاحظاتك وتعليقاتك هنا..."></textarea>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-save"></i> حفظ الاستبيان
+        </button>
+        <a href="{{ url_for('enter_call_data') }}" class="btn btn-outline-primary btn-lg">
+            <i class="fas fa-edit"></i> تعديل بيانات البلاغ
+        </a>
+    </div>
+</form>
+
+<style>
+.rating-option {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.rating-option:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+.form-check-input:checked + .form-check-label .rating-option {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+.form-check-input:checked + .form-check-label .rating-option small {
+    color: white !important;
+}
+.boolean-option {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.boolean-option:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+.form-check-input:checked + .form-check-label .boolean-option {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+.rating-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+</style>
+{% endblock %}

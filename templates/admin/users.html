@@ -1,0 +1,66 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h2>إدارة المستخدمين</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <h4>إضافة مستخدم جديد</h4>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.role.label(class="form-label") }}
+        {{ form.role(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">كلمة المرور الافتراضية</label>
+        <input type="text" class="form-control" value="123456" readonly>
+        <div class="form-text">سيتم تعيين هذه الكلمة تلقائيًا (يمكن تغييرها لاحقًا)</div>
+      </div>
+      {{ form.submit(class="btn btn-success") }}
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <h4>المستخدمون الحاليون</h4>
+    {% if users %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>اسم المستخدم</th>
+            <th>الصلاحية</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.username }}</td>
+              <td>
+                <span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-info{% endif %}">
+                  {{ 'مسؤول' if u.role == 'admin' else 'مستخدم' }}
+                </span>
+              </td>
+              <td>
+                <form method="post" action="{{ url_for('reset_password', id=u.id) }}" style="display:inline;" onsubmit="return confirm('إعادة تعيين كلمة المرور إلى 123456؟')">
+                  <button type="submit" class="btn btn-sm btn-warning">إعادة تعيين</button>
+                </form>
+                {% if u.username != 'admin' %}
+                <form method="post" action="{{ url_for('delete_user', id=u.id) }}" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من حذف المستخدم؟')">
+                  <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>لا يوجد مستخدمون.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
